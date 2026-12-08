@@ -60,3 +60,4 @@
 - 8 дек: опубликованы выпуски 7–10 (`youtube_uploaded.json`): Транспорт https://youtu.be/eg-tjrDGPhs, Части тела https://youtu.be/T4XS11YoDFA, Времена года https://youtu.be/2rhmUoRYdGw, Противоположности https://youtu.be/fN9VxA-04j8. Выпуски 1–6 НЕ публикуем (водяной знак).
 - Приложение Google в режиме Testing: доступ надо подтверждать раз в 7 дней, пока не добавлены homepage и privacy policy и не нажато «Publish app».
 - 8 дек: пробная узбекская версия «Yil fasllari» (`videos/lunya_yil_fasllari_uz.mp4`), голос edge-tts uz-UZ-MadinaNeural (`scripts/uz_tts.py`). Не опубликована — ждём решения пользователя.
+- 8 дек: пользователь просит динамичнее («засыпаю»). Быстрая версия: голос +8%, сцены 2.5–3 с, музыка 136 bpm, наезд камеры, короткие вспышки (`scripts/k_assemble_seasons_uz_fast.py`, 38 с). UzbekVoice (lola): ключ подключён, но баланс закончился (Insufficient funds).
