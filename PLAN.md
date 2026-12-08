@@ -59,3 +59,4 @@
 Канал: https://www.youtube.com/@sovenok_lunya («Сказки Совёнка Луни»). Публикация через YouTube Data API (`scripts/yt.py`, токен только в scratchpad, не в репозитории).
 - 8 дек: опубликованы выпуски 7–10 (`youtube_uploaded.json`): Транспорт https://youtu.be/eg-tjrDGPhs, Части тела https://youtu.be/T4XS11YoDFA, Времена года https://youtu.be/2rhmUoRYdGw, Противоположности https://youtu.be/fN9VxA-04j8. Выпуски 1–6 НЕ публикуем (водяной знак).
 - Приложение Google в режиме Testing: доступ надо подтверждать раз в 7 дней, пока не добавлены homepage и privacy policy и не нажато «Publish app».
+- 8 дек: пробная узбекская версия «Yil fasllari» (`videos/lunya_yil_fasllari_uz.mp4`), голос edge-tts uz-UZ-MadinaNeural (`scripts/uz_tts.py`). Не опубликована — ждём решения пользователя.
