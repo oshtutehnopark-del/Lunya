@@ -62,3 +62,4 @@
 - 8 дек: пробная узбекская версия «Yil fasllari» (`videos/lunya_yil_fasllari_uz.mp4`), голос edge-tts uz-UZ-MadinaNeural (`scripts/uz_tts.py`). Не опубликована — ждём решения пользователя.
 - 8 дек: пользователь просит динамичнее («засыпаю»). Быстрая версия: голос +8%, сцены 2.5–3 с, музыка 136 bpm, наезд камеры, короткие вспышки (`scripts/k_assemble_seasons_uz_fast.py`, 38 с). UzbekVoice (lola): ключ подключён, но баланс закончился (Insufficient funds).
 - 8 дек: подключён Muxlisa TTS (service.muxlisa.uz/api/v2/tts, x-api-key в настройках окружения; speaker 0 — женский). Версия `videos/lunya_yil_fasllari_uz_muxlisa.mp4` (40 с, шустрый монтаж).
+- 8 дек: Shorts (вертикаль 9:16, \`scripts/make_short.sh\`, ролик по центру + размытый фон + название): Транспорт https://youtube.com/shorts/pEJaLILw08c, Части тела https://youtube.com/shorts/fCe55A7YhLc, Времена года https://youtube.com/shorts/dhKpsSj3mfo, Противоположности https://youtube.com/shorts/Uv6IJKumGKU
