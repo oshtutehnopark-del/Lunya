@@ -20,7 +20,7 @@
 | 9 | 🍂 Времена года | весна, лето, осень, зима | ✅ `videos/lunya_vremena_goda.mp4` |
 | 10 | ↔️ Противоположности | низко-высоко, жарко-холодно, светло-темно | ✅ `videos/lunya_protivopolozhnosti.mp4` |
 | 11 | 🥕 Овощи | морковка, помидор, огурец, капуста | ✅ `videos/lunya_ovoshchi.mp4` |
-| 12 | 🔢 Цифры 1–5 | один, два, три, четыре, пять | ждёт |
+| 12 | 🔢 Цифры 1–5 | один, два, три, четыре, пять | ✅ `videos/lunya_cifry.mp4` |
 | 13 | 😊 Эмоции | радость, грусть, удивление, сон | ждёт |
 | 14 | 🐔 Домашние птицы | курочка, гусь, утка, индюк | ждёт |
 | 15 | 🥁 Музыкальные инструменты | барабан, дудочка, колокольчик, бубен | ждёт |
@@ -64,3 +64,4 @@
 - 8 дек: подключён Muxlisa TTS (service.muxlisa.uz/api/v2/tts, x-api-key в настройках окружения; speaker 0 — женский). Версия `videos/lunya_yil_fasllari_uz_muxlisa.mp4` (40 с, шустрый монтаж).
 - 8 дек: Shorts (вертикаль 9:16, \`scripts/make_short.sh\`, ролик по центру + размытый фон + название): Транспорт https://youtube.com/shorts/pEJaLILw08c, Части тела https://youtube.com/shorts/fCe55A7YhLc, Времена года https://youtube.com/shorts/dhKpsSj3mfo, Противоположности https://youtube.com/shorts/Uv6IJKumGKU
 - 8 дек: «Овощи» готов и опубликован (38 с, шустро): https://youtu.be/WGJNjdYONyk, Shorts https://youtube.com/shorts/eaYsUhgN_0w. Wan 4-й день не работает → новый способ: картинки предметов из бесплатного Space black-forest-labs/FLUX.1-schnell (/infer), вырезаны из белого фона, анимированы поверх чистых сцен (`scripts/k_assemble_veg.py`, `props/veg/`).
+- 9 дек: «Считаем до 5» готов и опубликован (35 с): https://youtu.be/sQLD17I9bpg, Shorts https://youtube.com/shorts/uwDAxmJv5CY. Считаем утят (не яблоки — в сценах яблонька), FLUX-утёнок `props/num/duck.png`, `scripts/k_assemble_numbers.py`.
