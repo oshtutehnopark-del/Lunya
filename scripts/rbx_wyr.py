@@ -1,5 +1,6 @@
 """«Что выберешь? Roblox-версия» — vertical 9:16 Short, all graphics drawn in code (blocky toy style).
-usage: python3 rbx_wyr.py VO_DIR OUT.mp4   (VO_DIR: l1..l7.wav + dur.json from silero_tts.make)"""
+usage: python3 rbx_wyr.py VO_DIR OUT.mp4 [ROUNDS.json]   (VO_DIR: l1 intro, l2..l6 questions, l7 outro + dur.json from silero_tts.make)
+ROUNDS.json: [{"a": ["LABEL", "kind", {params}], "b": [...]}, ...] x5; kinds in KINDS (add new drawing functions there)."""
 import sys, json, math, wave, random, subprocess
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
@@ -97,13 +98,21 @@ def winter():
         for k in range(3): a = k * math.pi / 3; d.line([(sx - 26 * math.cos(a), sy - 26 * math.sin(a)), (sx + 26 * math.cos(a), sy + 26 * math.sin(a))], fill=(200, 230, 255), width=7)
     return im
 
-ROUNDS = [  # (voice idx, (label A, img A), (label B, img B))
-    (2, ("МИЛЛИОН РОБУКСОВ", coins()), ("РЕДКОЕ ЯЙЦО", egg())),
-    (3, ("ЛЕТАТЬ", character(shirt=(30, 136, 229), extra="wings")), ("НЕВИДИМКА", character(shirt=(142, 36, 170), extra="ghost"))),
-    (4, ("СВОЙ ЗАМОК", castle()), ("ГОНОЧНАЯ МАШИНА", car())),
-    (5, ("ВЕЧНОЕ ЛЕТО", summer()), ("ВЕЧНАЯ ЗИМА", winter())),
-    (6, ("СУПЕРСКОРОСТЬ", character(shirt=(245, 124, 0), extra="speed")), ("СУПЕРПРЫЖОК", character(shirt=(67, 160, 71), extra="jump"))),
-]
+KINDS = {"coins": coins, "egg": egg, "castle": castle, "car": car, "summer": summer, "winter": winter, "character": character}
+def build(spec):  # spec: [LABEL, kind, {params}]  (shirt/skin/pants as [r,g,b])
+    lab, kind, prm = spec[0], spec[1], (spec[2] if len(spec) > 2 else {})
+    prm = {k: tuple(v) if isinstance(v, list) else v for k, v in prm.items()}
+    return (lab, KINDS[kind](**prm))
+if len(sys.argv) > 3:   # rounds config: [{"a": spec, "b": spec}, ...] x5; voice l2..l6 are the questions
+    ROUNDS = [(i + 2, build(r["a"]), build(r["b"])) for i, r in enumerate(json.load(open(sys.argv[3])))]
+else:
+    ROUNDS = [  # (voice idx, (label A, img A), (label B, img B))
+        (2, ("МИЛЛИОН РОБУКСОВ", coins()), ("РЕДКОЕ ЯЙЦО", egg())),
+        (3, ("ЛЕТАТЬ", character(shirt=(30, 136, 229), extra="wings")), ("НЕВИДИМКА", character(shirt=(142, 36, 170), extra="ghost"))),
+        (4, ("СВОЙ ЗАМОК", castle()), ("ГОНОЧНАЯ МАШИНА", car())),
+        (5, ("ВЕЧНОЕ ЛЕТО", summer()), ("ВЕЧНАЯ ЗИМА", winter())),
+        (6, ("СУПЕРСКОРОСТЬ", character(shirt=(245, 124, 0), extra="speed")), ("СУПЕРПРЫЖОК", character(shirt=(67, 160, 71), extra="jump"))),
+    ]
 # ---------------- timeline ----------------
 INTRO = DUR[1] + 0.5; TIMER = 2.4; REVEAL = 0.35
 segs = [("intro", 0, INTRO)]; t = INTRO
@@ -170,7 +179,7 @@ TITLE = fit("ЧТО ВЫБЕРЕШЬ?", 1000, 110, sfill=(60, 20, 80)); SUB = fi
 OR = Image.new("RGBA", (220, 220), (0, 0, 0, 0)); od = ImageDraw.Draw(OR); od.ellipse((6, 6, 214, 214), fill=(255, 214, 0), outline=(255, 255, 255), width=10)
 OR.alpha_composite(text("ИЛИ", 64, (60, 30, 0), 0), (32, 72))
 LAB = [(fit(a[0], 980, 92), fit(b[0], 980, 92)) for _, a, b in ROUNDS]
-NUM = [text(f"{k + 1}/5", 60, (255, 255, 255), 8) for k in range(5)]
+NUM = [text(f"{k + 1}/{len(ROUNDS)}", 60, (255, 255, 255), 8) for k in range(5)]
 DIG = {d: text(str(d), 120, (60, 30, 0), 0) for d in (1, 2, 3)}
 OUTRO = [fit("ПОДПИШИСЬ!", 1000, 140, fill=(255, 214, 0), sfill=(60, 20, 80)), fit("Завтра новые вопросы", 980, 70)]
 random.seed(5); CONF = [(random.uniform(0, W), random.uniform(-900, 0), random.choice([(255, 214, 0), (255, 255, 255), (80, 220, 200), (255, 120, 170)]), random.uniform(500, 900), random.uniform(0, 6.28)) for _ in range(160)]
