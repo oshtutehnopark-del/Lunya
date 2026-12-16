@@ -177,9 +177,11 @@ random.seed(5); CONF = [(random.uniform(0, W), random.uniform(-900, 0), random.c
 
 def frame(t):
     fr = Image.new("RGBA", (W, H)); fr.paste(TOP, (0, 0)); fr.paste(BOT, (0, 960)); d = ImageDraw.Draw(fr)
-    for k in range(10):  # moving diagonal stripes
-        x = (k * 240 + t * 160) % (W + 480) - 240; d.polygon([(x, 0), (x + 90, 0), (x - 300, 960), (x - 390, 960)], fill=(255, 255, 255, 18))
-        d.polygon([(x, 960), (x + 90, 960), (x - 300, 1920), (x - 390, 1920)], fill=(255, 255, 255, 18))
+    st = Image.new("RGBA", (W, H), (0, 0, 0, 0)); sd = ImageDraw.Draw(st)
+    for k in range(7):  # moving soft diagonal stripes
+        x = (k * 260 + t * 120) % (W + 520) - 260; sd.polygon([(x, 0), (x + 70, 0), (x - 300, 960), (x - 370, 960)], fill=(255, 255, 255, 28))
+        sd.polygon([(x, 960), (x + 70, 960), (x - 300, 1920), (x - 370, 1920)], fill=(255, 255, 255, 28))
+    fr.alpha_composite(st); d = ImageDraw.Draw(fr)
     if t < INTRO:
         p = t / INTRO; paste(fr, TITLE, W / 2, 760, back(t / .5) * (1 + .03 * math.sin(t * 8)), 1, -3)
         paste(fr, SUB, W / 2, 920, back((t - .3) / .5), 1, 2)
