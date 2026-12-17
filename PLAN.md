@@ -84,3 +84,4 @@
 Задание «Roblox-шортсы: ежедневно» (10:25 UTC). Без чужих видео и записи игры; графика кодом/FLUX; голос Silero kseniya; публикация на @sovenok_lunya.
 Использованные вопросы «Что выберешь?» (не повторять):
 - №1 (16 дек, https://youtube.com/shorts/qCMT9tp6SGQ): миллион робуксов / редкое яйцо; летать / невидимка; свой замок / гоночная машина; вечное лето / вечная зима; суперскорость / суперпрыжок.
+- №2 (17 дек, https://youtube.com/shorts/BauRRuqXRyg) «Угадай игру по эмодзи» (`scripts/rbx_emoji.py`, `roblox/rbx_emoji_02.json`): Steal an Egg 🥚🏃💨, Adopt Me! 🐶🍼🏠, Brookhaven RP 🏡🚗📱, Blox Fruits 🍎⚓⚔️, Grow a Garden 🌱🥕💧.
