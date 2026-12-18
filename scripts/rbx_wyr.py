@@ -98,7 +98,50 @@ def winter():
         for k in range(3): a = k * math.pi / 3; d.line([(sx - 26 * math.cos(a), sy - 26 * math.sin(a)), (sx + 26 * math.cos(a), sy + 26 * math.sin(a))], fill=(200, 230, 255), width=7)
     return im
 
-KINDS = {"coins": coins, "egg": egg, "castle": castle, "car": car, "summer": summer, "winter": winter, "character": character}
+def house():
+    im, d = canvas(); cube(d, 90, 230, 330, 230, (255, 205, 120), 24)
+    d.polygon([(70, 235), (255, 70), (440, 235)], fill=(229, 57, 53)); d.polygon([(440, 235), (255, 70), (290, 50), (465, 212)], fill=(180, 40, 40))
+    d.rectangle((215, 340, 295, 460), fill=(120, 80, 50)); d.rectangle((120, 280, 190, 340), fill=(150, 210, 255)); d.rectangle((320, 280, 390, 340), fill=(150, 210, 255))
+    d.rectangle((340, 110, 380, 180), fill=(150, 150, 160)); return im
+def rocket():
+    im, d = canvas()
+    d.polygon([(260, 30), (330, 130), (330, 380), (190, 380), (190, 130)], fill=(235, 235, 245)); d.polygon([(260, 30), (330, 130), (190, 130)], fill=(229, 57, 53))
+    d.ellipse((222, 170, 298, 246), fill=(80, 160, 255), outline=(60, 60, 80), width=8)
+    d.polygon([(190, 300), (120, 400), (190, 380)], fill=(229, 57, 53)); d.polygon([(330, 300), (400, 400), (330, 380)], fill=(229, 57, 53))
+    d.polygon([(200, 380), (320, 380), (290, 470), (260, 510), (230, 470)], fill=(255, 160, 0)); d.polygon([(225, 380), (295, 380), (275, 440), (260, 470), (245, 440)], fill=(255, 230, 80))
+    return im
+def dog():
+    im, d = canvas(); fur = (210, 150, 90)
+    cube(d, 120, 260, 260, 120, fur, 22)
+    for x in (130, 190, 290, 345): cube(d, x, 370, 40, 90, shade(fur, 0.9), 12)
+    cube(d, 300, 140, 150, 130, fur, 20); cube(d, 300, 110, 40, 50, shade(fur, 0.7), 10); cube(d, 410, 110, 40, 50, shade(fur, 0.7), 10)
+    d.rectangle((330, 180, 350, 200), fill=(30, 30, 40)); d.rectangle((400, 180, 420, 200), fill=(30, 30, 40)); d.rectangle((360, 215, 395, 235), fill=(40, 30, 30))
+    d.rectangle((80, 230, 125, 255), fill=fur); return im
+def cake():
+    im, d = canvas()
+    cube(d, 80, 320, 360, 130, (255, 190, 210), 24); cube(d, 130, 210, 260, 110, (255, 220, 235), 22); cube(d, 180, 120, 160, 90, (255, 240, 245), 18)
+    for x in (100, 170, 240, 310, 380): d.ellipse((x, 300, x + 40, 340), fill=(255, 255, 255))
+    for x in (215, 255, 295): d.rectangle((x, 60, x + 14, 120), fill=(100, 180, 255)); d.ellipse((x - 4, 40, x + 18, 66), fill=(255, 200, 0))
+    for (x, y) in [(150, 380), (250, 400), (350, 370), (200, 260), (320, 250)]: d.ellipse((x - 14, y - 14, x + 14, y + 14), fill=(229, 57, 53))
+    return im
+def forest_night():
+    im, d = canvas(); d.rounded_rectangle((20, 20, 500, 500), 40, fill=(25, 30, 70))
+    for sx, sy in [(80, 80), (170, 60), (420, 90), (320, 50), (460, 200)]: star(d, sx, sy, 12, (255, 255, 230, 255))
+    d.ellipse((330, 70, 430, 170), fill=(255, 245, 200)); d.ellipse((360, 60, 450, 150), fill=(25, 30, 70))
+    for x, h in [(60, 260), (170, 300), (300, 240), (400, 280)]: d.polygon([(x, 480), (x + 50, 480 - h), (x + 100, 480)], fill=(30, 110, 60)); d.rectangle((x + 42, 470, x + 58, 500), fill=(90, 60, 40))
+    d.ellipse((215, 400, 305, 470), fill=(255, 140, 0)); d.ellipse((235, 415, 285, 465), fill=(255, 220, 80)); return im
+def icecream():
+    im, d = canvas(); d.polygon([(170, 250), (350, 250), (260, 500)], fill=(230, 170, 90))
+    for k in range(5): d.line([(180 + k * 35, 250), (260, 500)], fill=(200, 140, 70), width=5)
+    for (x, y, c) in [(210, 210, (255, 190, 210)), (310, 210, (160, 110, 70)), (260, 130, (240, 240, 250))]: d.ellipse((x - 85, y - 75, x + 85, y + 75), fill=c)
+    d.ellipse((240, 40, 280, 80), fill=(229, 57, 53)); return im
+def chocolate():
+    im, d = canvas(); cube(d, 110, 90, 280, 380, (110, 65, 35), 26)
+    for r in range(4):
+        for c in range(2): d.rounded_rectangle((130 + c * 130, 110 + r * 90, 240 + c * 130, 185 + r * 90), 10, fill=(135, 85, 50))
+    d.polygon([(110, 300), (390, 250), (390, 470), (110, 470)], fill=(229, 57, 53)); d.polygon([(110, 300), (390, 250), (390, 275), (110, 325)], fill=(255, 214, 0)); return im
+
+KINDS = {"coins": coins, "egg": egg, "castle": castle, "car": car, "summer": summer, "winter": winter, "character": character, "house": house, "rocket": rocket, "dog": dog, "cake": cake, "forest_night": forest_night, "icecream": icecream, "chocolate": chocolate}
 def build(spec):  # spec: [LABEL, kind, {params}]  (shirt/skin/pants as [r,g,b])
     lab, kind, prm = spec[0], spec[1], (spec[2] if len(spec) > 2 else {})
     prm = {k: tuple(v) if isinstance(v, list) else v for k, v in prm.items()}

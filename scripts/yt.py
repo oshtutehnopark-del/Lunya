@@ -1,5 +1,5 @@
 import json, os, sys, httpx
-S="/tmp/claude-0/-home-user/96502a5f-267a-5e70-abdd-8e11d247afa6/scratchpad"
+S=os.environ.get("YT_DIR", "/tmp/claude-0/s/959224071219/scratchpad")
 def token():
     t=json.load(open(f"{S}/.yt_token.json")); cid=open(f"{S}/.yt_client_id").read().strip()
     r=httpx.post("https://oauth2.googleapis.com/token", data={"client_id":cid,"refresh_token":t["refresh_token"],"grant_type":"refresh_token"}, timeout=60)
