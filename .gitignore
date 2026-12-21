@@ -3,3 +3,4 @@
 .llm_key
 *.token
 .env
+__pycache__/
