@@ -141,7 +141,67 @@ def chocolate():
         for c in range(2): d.rounded_rectangle((130 + c * 130, 110 + r * 90, 240 + c * 130, 185 + r * 90), 10, fill=(135, 85, 50))
     d.polygon([(110, 300), (390, 250), (390, 470), (110, 470)], fill=(229, 57, 53)); d.polygon([(110, 300), (390, 250), (390, 275), (110, 325)], fill=(255, 214, 0)); return im
 
-KINDS = {"coins": coins, "egg": egg, "castle": castle, "car": car, "summer": summer, "winter": winter, "character": character, "house": house, "rocket": rocket, "dog": dog, "cake": cake, "forest_night": forest_night, "icecream": icecream, "chocolate": chocolate}
+def cat():
+    im, d = canvas(); fur = (150, 150, 160)
+    cube(d, 110, 280, 250, 110, fur, 22)
+    for x in (120, 180, 270, 320): cube(d, x, 380, 36, 80, shade(fur, 0.9), 12)
+    cube(d, 290, 150, 160, 140, fur, 20)
+    d.polygon([(295, 150), (320, 90), (350, 150)], fill=shade(fur, 0.8)); d.polygon([(390, 150), (420, 90), (445, 150)], fill=shade(fur, 0.8))
+    d.rectangle((320, 195, 345, 225), fill=(90, 200, 90)); d.rectangle((395, 195, 420, 225), fill=(90, 200, 90))
+    d.polygon([(360, 240), (382, 240), (371, 252)], fill=(255, 140, 170))
+    d.rectangle((60, 200, 85, 300), fill=fur); d.rectangle((60, 200, 120, 222), fill=fur); return im
+def dragon():
+    im, d = canvas(); g = (60, 190, 90)
+    d.polygon([(200, 230), (90, 90), (150, 240)], fill=(120, 220, 140)); d.polygon([(280, 230), (390, 90), (330, 240)], fill=(120, 220, 140))
+    cube(d, 150, 240, 200, 150, g, 22)
+    for x in (160, 300): cube(d, x, 380, 44, 80, shade(g, 0.85), 12)
+    d.polygon([(150, 360), (40, 430), (60, 460), (160, 400)], fill=g)
+    cube(d, 300, 110, 150, 120, g, 20)
+    for x in (310, 350, 390): d.polygon([(x, 110), (x + 18, 75), (x + 36, 110)], fill=(255, 214, 0))
+    d.rectangle((330, 140, 352, 165), fill=(30, 30, 40)); d.rectangle((400, 140, 422, 165), fill=(30, 30, 40))
+    d.polygon([(470, 190), (515, 170), (505, 200), (515, 230)], fill=(255, 140, 0)); return im
+def pizza():
+    im, d = canvas()
+    d.pieslice((40, 40, 480, 480), 0, 360, fill=(230, 170, 80)); d.ellipse((70, 70, 450, 450), fill=(255, 210, 90))
+    for (x, y) in [(170, 160), (320, 150), (250, 260), (150, 330), (340, 330), (250, 380)]: d.ellipse((x - 34, y - 34, x + 34, y + 34), fill=(210, 50, 50))
+    for k in range(4):
+        a = k * math.pi / 4; d.line([(260 - 210 * math.cos(a), 260 - 210 * math.sin(a)), (260 + 210 * math.cos(a), 260 + 210 * math.sin(a))], fill=(200, 140, 60), width=6)
+    return im
+def island():
+    im, d = canvas(); d.rounded_rectangle((20, 20, 500, 500), 40, fill=(120, 200, 255))
+    d.rectangle((20, 330, 500, 500), fill=(30, 130, 220)); d.ellipse((90, 290, 430, 400), fill=(245, 215, 140))
+    d.rectangle((245, 140, 270, 330), fill=(140, 90, 50))
+    for dx, dy in [(-110, 30), (110, 30), (-80, -20), (80, -20)]: d.polygon([(258, 140), (258 + dx, 140 + dy), (258 + dx * 0.6, 140 + dy + 30)], fill=(40, 160, 70))
+    d.ellipse((400, 50, 470, 120), fill=(255, 220, 0)); return im
+def robot():
+    im, d = canvas(); m = (170, 180, 200)
+    cube(d, 180, 360, 50, 100, shade(m, 0.8)); cube(d, 270, 360, 50, 100, shade(m, 0.8))
+    cube(d, 150, 200, 200, 160, m, 22); cube(d, 100, 210, 45, 130, shade(m, 0.9), 12); cube(d, 355, 210, 45, 130, shade(m, 0.9), 12)
+    cube(d, 180, 80, 140, 110, m, 18); d.line([(250, 80), (250, 40)], fill=(90, 90, 100), width=8); d.ellipse((238, 26, 262, 50), fill=(229, 57, 53))
+    d.rectangle((205, 115, 235, 145), fill=(80, 220, 255)); d.rectangle((265, 115, 295, 145), fill=(80, 220, 255))
+    d.rectangle((200, 240, 300, 300), fill=(60, 70, 90))
+    for i, c in enumerate([(229, 57, 53), (255, 214, 0), (60, 190, 90)]): d.ellipse((212 + i * 30, 258, 236 + i * 30, 282), fill=c)
+    return im
+def wand():
+    im, d = canvas(); d.line([(110, 430), (330, 190)], fill=(80, 50, 40), width=30); d.line([(110, 430), (160, 375)], fill=(255, 214, 0), width=32)
+    star(d, 360, 160, 80, (255, 214, 0, 255))
+    for sx, sy, r in [(450, 80, 22), (440, 270, 18), (260, 90, 16), (470, 180, 12)]: star(d, sx, sy, r, (255, 255, 255, 240))
+    return im
+def balloon():
+    im, d = canvas(); cols = [(229, 57, 53), (255, 214, 0), (60, 140, 255)]
+    d.ellipse((110, 30, 410, 330), fill=cols[0])
+    d.chord((110, 30, 410, 330), 250, 290, fill=cols[1]); d.pieslice((170, 30, 350, 330), 0, 360, fill=cols[1]); d.pieslice((215, 30, 305, 330), 0, 360, fill=cols[2])
+    for x in (190, 330): d.line([(x, 300), (x + (230 - x) * 0.6 + 20, 400)], fill=(90, 70, 50), width=6)
+    cube(d, 200, 400, 120, 80, (160, 110, 60), 16); return im
+def submarine():
+    im, d = canvas(); d.rounded_rectangle((20, 20, 500, 500), 40, fill=(20, 90, 170))
+    y = (255, 200, 0); d.rounded_rectangle((60, 220, 440, 360), 70, fill=y); cube(d, 220, 150, 110, 75, shade(y, 0.9), 14)
+    d.rectangle((300, 90, 314, 150), fill=(120, 120, 130)); d.rectangle((300, 90, 350, 104), fill=(120, 120, 130))
+    for x in (140, 240, 340): d.ellipse((x, 260, x + 56, 316), fill=(150, 220, 255), outline=(90, 90, 100), width=8)
+    d.polygon([(440, 260), (490, 220), (490, 360), (440, 320)], fill=shade(y, 0.8))
+    for bx, by in [(90, 170), (120, 120), (70, 90)]: d.ellipse((bx, by, bx + 26, by + 26), outline=(200, 230, 255), width=5)
+    return im
+KINDS = {"coins": coins, "egg": egg, "castle": castle, "car": car, "summer": summer, "winter": winter, "character": character, "house": house, "rocket": rocket, "dog": dog, "cake": cake, "forest_night": forest_night, "icecream": icecream, "chocolate": chocolate, "cat": cat, "dragon": dragon, "pizza": pizza, "island": island, "robot": robot, "wand": wand, "balloon": balloon, "submarine": submarine}
 def build(spec):  # spec: [LABEL, kind, {params}]  (shirt/skin/pants as [r,g,b])
     lab, kind, prm = spec[0], spec[1], (spec[2] if len(spec) > 2 else {})
     prm = {k: tuple(v) if isinstance(v, list) else v for k, v in prm.items()}
