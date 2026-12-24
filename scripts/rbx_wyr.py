@@ -201,7 +201,72 @@ def submarine():
     d.polygon([(440, 260), (490, 220), (490, 360), (440, 320)], fill=shade(y, 0.8))
     for bx, by in [(90, 170), (120, 120), (70, 90)]: d.ellipse((bx, by, bx + 26, by + 26), outline=(200, 230, 255), width=5)
     return im
-KINDS = {"coins": coins, "egg": egg, "castle": castle, "car": car, "summer": summer, "winter": winter, "character": character, "house": house, "rocket": rocket, "dog": dog, "cake": cake, "forest_night": forest_night, "icecream": icecream, "chocolate": chocolate, "cat": cat, "dragon": dragon, "pizza": pizza, "island": island, "robot": robot, "wand": wand, "balloon": balloon, "submarine": submarine}
+def snowman():
+    im, d = canvas(); w = (245, 248, 255)
+    cube(d, 140, 300, 230, 170, w, 22); cube(d, 170, 170, 170, 130, w, 20); cube(d, 195, 60, 120, 110, w, 18)
+    d.rectangle((225, 95, 243, 113), fill=(30, 30, 40)); d.rectangle((272, 95, 290, 113), fill=(30, 30, 40))
+    d.polygon([(255, 120), (330, 135), (255, 145)], fill=(255, 140, 0))
+    d.rectangle((170, 165, 340, 190), fill=(229, 57, 53)); d.rectangle((300, 165, 330, 260), fill=(229, 57, 53))
+    for y in (200, 240, 330, 380): d.rectangle((245, y, 265, y + 20), fill=(30, 30, 40))
+    cube(d, 200, 30, 110, 35, (40, 40, 50), 10); return im
+def sled():
+    im, d = canvas(); d.rounded_rectangle((20, 20, 500, 500), 40, fill=(200, 230, 255))
+    d.polygon([(20, 380), (500, 260), (500, 500), (20, 500)], fill=(255, 255, 255))
+    cube(d, 140, 290, 260, 50, (200, 60, 50), 18)
+    for x in (170, 350): d.rectangle((x, 340, x + 16, 380), fill=(120, 120, 130))
+    d.line([(120, 385), (420, 385)], fill=(120, 120, 130), width=12); d.arc((90, 340, 150, 400), 90, 270, fill=(120, 120, 130), width=12)
+    for sx, sy in [(80, 80), (200, 140), (380, 70), (450, 170), (300, 200)]: d.ellipse((sx, sy, sx + 16, sy + 16), fill=(255, 255, 255))
+    return im
+def gift():
+    im, d = canvas(); cube(d, 110, 200, 300, 260, (229, 57, 53), 26)
+    d.rectangle((240, 200, 280, 460), fill=(255, 214, 0)); d.rectangle((110, 310, 410, 350), fill=(255, 214, 0))
+    d.ellipse((180, 120, 260, 200), outline=(255, 214, 0), width=22); d.ellipse((260, 120, 340, 200), outline=(255, 214, 0), width=22); return im
+def gifts():
+    im, d = canvas()
+    for x, y, w, h, c in [(40, 330, 150, 130, (60, 140, 255)), (200, 290, 140, 170, (60, 190, 90)), (350, 340, 130, 120, (255, 140, 0)), (110, 190, 120, 110, (170, 80, 220)), (280, 170, 120, 110, (229, 57, 53))]:
+        cube(d, x, y, w, h, c, 14); d.rectangle((x + w // 2 - 10, y, x + w // 2 + 10, y + h), fill=(255, 230, 120)); d.rectangle((x, y + h // 2 - 10, x + w, y + h // 2 + 10), fill=(255, 230, 120))
+    return im
+def xmas_tree():
+    im, d = canvas(); g = (30, 150, 70)
+    for i, (w, y) in enumerate([(420, 330), (330, 230), (230, 140)]): d.polygon([(260 - w // 2, y + 110), (260, y - 20), (260 + w // 2, y + 110)], fill=shade(g, 1 - i * 0.08))
+    d.rectangle((230, 440, 290, 500), fill=(120, 80, 50)); star(d, 260, 110, 50, (255, 214, 0, 255))
+    for (x, y, c) in [(180, 400, (229, 57, 53)), (320, 390, (60, 140, 255)), (250, 330, (255, 214, 0)), (200, 290, (60, 140, 255)), (310, 270, (229, 57, 53)), (260, 210, (255, 140, 0))]: d.ellipse((x - 18, y - 18, x + 18, y + 18), fill=c)
+    return im
+def fireworks():
+    im, d = canvas(); d.rounded_rectangle((20, 20, 500, 500), 40, fill=(20, 25, 70))
+    for cx, cy, r, c in [(170, 170, 110, (255, 80, 120)), (360, 240, 100, (255, 214, 0)), (220, 370, 80, (80, 220, 255))]:
+        for k in range(12):
+            a = k * math.pi / 6; d.line([(cx + 20 * math.cos(a), cy + 20 * math.sin(a)), (cx + r * math.cos(a), cy + r * math.sin(a))], fill=c, width=8)
+            d.ellipse((cx + r * math.cos(a) - 8, cy + r * math.sin(a) - 8, cx + r * math.cos(a) + 8, cy + r * math.sin(a) + 8), fill=(255, 255, 255))
+    return im
+def cocoa():
+    im, d = canvas(); cube(d, 130, 200, 230, 260, (60, 140, 255), 22)
+    d.arc((330, 250, 450, 390), 270, 90, fill=(60, 140, 255), width=30); d.ellipse((140, 185, 360, 230), fill=(110, 60, 30))
+    for x, y in [(180, 180), (240, 170), (300, 182)]: cube(d, x, y, 40, 32, (255, 255, 255), 8)
+    for x in (190, 250, 310): d.arc((x - 30, 40, x + 30, 160), 200, 340, fill=(230, 230, 240), width=10)
+    return im
+def tangerines():
+    im, d = canvas(); o = (255, 150, 20)
+    for x, y, r in [(150, 310, 110), (330, 320, 100), (240, 190, 95)]:
+        d.ellipse((x - r, y - r, x + r, y + r), fill=o); d.ellipse((x - r * 0.5, y - r * 0.7, x - r * 0.1, y - r * 0.3), fill=(255, 200, 110))
+        d.polygon([(x, y - r + 5), (x + 50, y - r - 25), (x + 15, y - r + 15)], fill=(60, 170, 70))
+    return im
+def penguin():
+    im, d = canvas(); k = (40, 45, 60)
+    cube(d, 150, 160, 220, 280, k, 22); d.rectangle((185, 220, 335, 430), fill=(250, 250, 255))
+    d.rectangle((205, 230, 225, 252), fill=(30, 30, 40)); d.rectangle((295, 230, 315, 252), fill=(30, 30, 40))
+    d.polygon([(240, 265), (280, 265), (260, 295)], fill=(255, 160, 0))
+    cube(d, 100, 250, 45, 140, k, 10); cube(d, 375, 250, 45, 140, k, 10)
+    for x in (180, 280): cube(d, x, 440, 70, 25, (255, 160, 0), 8)
+    d.rectangle((150, 320, 370, 345), fill=(229, 57, 53)); return im
+def skates():
+    im, d = canvas()
+    for ox, c in ((60, (60, 140, 255)), (270, (170, 80, 220))):
+        cube(d, ox, 140, 90, 200, c, 16); cube(d, ox, 270, 170, 80, c, 16)
+        for y in (170, 205, 240): d.line([(ox + 10, y), (ox + 80, y)], fill=(255, 255, 255), width=6)
+        d.rectangle((ox + 10, 360, ox + 175, 375), fill=(180, 190, 200)); d.rectangle((ox + 30, 350, ox + 45, 365), fill=(150, 150, 160)); d.rectangle((ox + 135, 350, ox + 150, 365), fill=(150, 150, 160))
+    return im
+KINDS = {"coins": coins, "egg": egg, "castle": castle, "car": car, "summer": summer, "winter": winter, "character": character, "house": house, "rocket": rocket, "dog": dog, "cake": cake, "forest_night": forest_night, "icecream": icecream, "chocolate": chocolate, "cat": cat, "dragon": dragon, "pizza": pizza, "island": island, "robot": robot, "wand": wand, "balloon": balloon, "submarine": submarine, "snowman": snowman, "sled": sled, "gift": gift, "gifts": gifts, "xmas_tree": xmas_tree, "fireworks": fireworks, "cocoa": cocoa, "tangerines": tangerines, "penguin": penguin, "skates": skates}
 def build(spec):  # spec: [LABEL, kind, {params}]  (shirt/skin/pants as [r,g,b])
     lab, kind, prm = spec[0], spec[1], (spec[2] if len(spec) > 2 else {})
     prm = {k: tuple(v) if isinstance(v, list) else v for k, v in prm.items()}
