@@ -93,3 +93,4 @@
 - №8 (23 дек) «Угадай игру по эмодзи»: Fish It! 🎣🐠🏝️, Volleyball Legends 🏐⚡🏆, Dress to Impress 👗💄📸, Doors 🚪👀🔦, Steal a Brainrot 🧠😂🏃. Популярность: Roblox Replay 2026 (https://beebom.com/roblox-2026-replay-stats-revealed/). (ждёт публикации)
 - №9 (24 дек) «Что выберешь? Новогодняя»: снеговик / санки; один большой подарок / много маленьких; ёлка до потолка / салют; горячее какао / мандарины; пингвин-питомец / новые коньки. (ждёт публикации)
 - №10 (25 дек) «Угадай игру по эмодзи»: +1 Speed Keyboard Escape ⌨️⚡🚪, Escape Tsunami for Brainrots 🌊🏃🧠, Tower of Hell 🗼🧗😱, Build a Boat for Treasure ⛵🔨💰, Dragon Adventures 🐉🥚🌋. Популярность: Roblox Replay 2026 / bloxodes (https://bloxodes.com/stats/reports/roblox-november-2026). (ждёт публикации)
+- №11 (26 дек) «Что выберешь?»: дракончик-друг / робот-друг; полететь на шаре / на ракете; пицца на обед / мороженое на обед; пингвин-питомец / котик-питомец; свой остров / свой замок. (ждёт публикации)
