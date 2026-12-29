@@ -85,7 +85,7 @@
 Использованные вопросы «Что выберешь?» (не повторять):
 - №1 (16 дек, https://youtube.com/shorts/qCMT9tp6SGQ): миллион робуксов / редкое яйцо; летать / невидимка; свой замок / гоночная машина; вечное лето / вечная зима; суперскорость / суперпрыжок.
 - №2 (17 дек, https://youtube.com/shorts/BauRRuqXRyg) «Угадай игру по эмодзи» (`scripts/rbx_emoji.py`, `roblox/rbx_emoji_02.json`): Steal an Egg 🥚🏃💨, Adopt Me! 🐶🍼🏠, Brookhaven RP 🏡🚗📱, Blox Fruits 🍎⚓⚔️, Grow a Garden 🌱🥕💧.
-- №3 (18 дек) «Что выберешь?»: свой дом / ракета; щенок / загадочное яйцо; огромный торт / гора монет; ночь в лесу / день на пляже; мороженое / шоколадка. (ждёт публикации — после смены контейнера нужен новый вход в YouTube)
+- №3 (18 дек) «Что выберешь?»: свой дом / ракета; щенок / загадочное яйцо; огромный торт / гора монет; ночь в лесу / день на пляже; мороженое / шоколадка. (опубликован: https://youtube.com/shorts/SbaEAiC3VkY)
 - №4 (19 дек) «Угадай игру по эмодзи»: 99 Nights in the Forest 🌲🔥🌙, Work at a Pizza Place 🍕🛵👷, Natural Disaster Survival 🌪️🌋🌊, Theme Park Tycoon 2 🎢🎡💰, Pet Simulator 99 🐾💎📈. (опубликован: https://youtube.com/shorts/OB8u0IDsb6g)
 - №5 (20 дек) «Что выберешь?»: снежки / море; рыцарь в замке / космонавт; торт / шоколадка; ночь в лесу / уютный домик; гигантское мороженое / сундук монет. (опубликован: https://youtube.com/shorts/6Iqn19wJxOA)
 - №6 (21 дек) «Угадай игру по эмодзи»: Bee Swarm Simulator 🐝🍯🌻, Royale High 👑🏰✨, Jailbreak 🚓💰🏃, Lumber Tycoon 2 🌲🪓🚚, Piggy 🐷🔑🚪. (опубликован: https://youtube.com/shorts/0DJIEN7TpRg)
