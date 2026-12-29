@@ -16,7 +16,8 @@ P = [("rbx_wyr_03", "Дом или ракета? Что выберешь? 🎮 R
      ("rbx_emoji_10", "Только профи угадают все 5! 🎮 Roblox Угадай по эмодзи #shorts", EMO),
      ("rbx_wyr_11", "Свой остров или свой замок? 🎮 Roblox Что выберешь #shorts", WYR),
      ("rbx_emoji_12", "Угадай игру по эмодзи! 🎮 Roblox Угадай игру #shorts", EMO),
-     ("rbx_wyr_13", "Волшебная палочка или монеты? 🎮 Roblox Что выберешь #shorts", WYR)]
+     ("rbx_wyr_13", "Волшебная палочка или монеты? 🎮 Roblox Что выберешь #shorts", WYR),
+     ("rbx_emoji_14", "Угадаешь все 5 игр? 🎮 Roblox Угадай по эмодзи #shorts", EMO)]
 log_p = f"{R}/youtube_uploaded.json"; log = json.load(open(log_p)); done = {x["file"] for x in log}
 c = yt.channel()["items"][0]["snippet"].get("customUrl", "")
 if c.lower() != "@sovenok_lunya": sys.exit(f"WRONG CHANNEL {c}")
