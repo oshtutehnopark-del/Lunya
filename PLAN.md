@@ -100,3 +100,4 @@
 - №15 (30 дек) «Что выберешь?»: щенок-друг / пингвин-друг; горячее какао / холодное мороженое; робот-помощник / своя гоночная машина; санки / коньки; гора подарков / огромный торт. (опубликован: https://youtube.com/shorts/qCdvBzsatsA)
 - №16 (31 дек) «Угадай игру по эмодзи», новогодний: Speed Run 4 ⏱️🏃🌈, Super Hero Tycoon 🦸🏭💰, Obby Creator 🧱🛠️🏁, Clicker Simulator 🖱️👆🚀, PLS DONATE 💸🙏🎁. (опубликован: https://youtube.com/shorts/uyY3B4yj1Yc)
 - №17 (1 янв) «Что выберешь?»: свой дом / свой остров; салют / большой подарок; пицца / горячее какао; слепить снеговика / дружить с пингвином; котик-питомец / робот-питомец. (опубликован: https://youtube.com/shorts/Sl4-IwGPBpE)
+- №18 (2 янв) «Угадай игру по эмодзи»: Islands 🏝️🌾🐄, Vehicle Simulator 🚙🛣️🏁, Wacky Wizards 🧙🧪✨, Fashion Famous 👠👑📸, Overlook Bay 🐾🏖️🏠. (опубликован: https://youtube.com/shorts/Whe1tm1o5dY)
